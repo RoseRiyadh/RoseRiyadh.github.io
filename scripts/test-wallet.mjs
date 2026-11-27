@@ -1,0 +1,33 @@
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const code=readFileSync('dist/assets/app.js','utf8');
+function boot(stored=null,hash=''){
+  const elements=new Map();let disk=stored;const downloads=[];const urls=[];
+  const element=id=>{if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',hidden:true,value:'',dataset:{},addEventListener(){},select(){},showModal(){this.open=true;},close(){this.open=false;},click(){}});return elements.get(id);};
+  const ctx=vm.createContext({console,structuredClone,TextEncoder,TextDecoder,URL,Blob,Uint8Array,setTimeout:()=>0,clearTimeout(){},crypto:{randomUUID:()=>String(Math.random())},btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary'),location:{href:'https://bbx.test/demo.html',hash},localStorage:{getItem:()=>disk,setItem:(_,value)=>{disk=value;}},navigator:{clipboard:{writeText:async()=>{}}},document:{getElementById:element,addEventListener(){},createElement:()=>{const a={click(){downloads.push(this.download);}};return a;}},window:{addEventListener(){}},FormData:class{},});
+  vm.runInContext(code,ctx);
+  return{ctx,element,run:script=>vm.runInContext(script,ctx),disk:()=>disk};
+}
+const wallet=boot();
+assert.equal(wallet.run('state.cards.length'),6);
+assert.equal(wallet.run('state.mine.length'),1);
+assert.match(wallet.element('app').innerHTML,/Your circle, organized/);
+wallet.run("query='edinburgh';renderResults()");assert.equal(wallet.element('result-count').textContent,'01');
+wallet.run("query='';category='Technology';renderResults()");assert.equal(wallet.element('result-count').textContent,'02');
+wallet.run("category='All';view='favorites';renderResults()");assert.equal(wallet.element('result-count').textContent,'02');
+wallet.run("state.cards[0].favorite=false;save()");assert.equal(boot(wallet.disk()).run('state.cards[0].favorite'),false);
+wallet.run("state.cards[0].note='Never share this private detail';state.cards[0].favorite=true");
+const shareUrl=wallet.run('makeShareUrl(state.cards[0])');
+const payload=JSON.parse(Buffer.from(new URL(shareUrl).hash.slice(6),'base64url').toString('utf8'));
+assert.equal(payload.name,'Amelia Lawson');assert.ok(!('note'in payload));assert.ok(!('favorite'in payload));assert.ok(!('owned'in payload));
+wallet.run("state.cards[0].name='ليلى 🌸';");const unicode=wallet.run('makeShareUrl(state.cards[0])');
+const shared=boot(null,new URL(unicode).hash);assert.match(shared.element('app').innerHTML,/ليلى 🌸/);assert.doesNotMatch(shared.element('app').innerHTML,/Never share this private detail/);
+assert.equal(wallet.run("esc('<img src=x onerror=alert(1)>')"),'&lt;img src=x onerror=alert(1)&gt;');
+const malicious=wallet.run("makeShareUrl({...state.cards[0],name:'<script>alert(1)</script>'})");const safeShared=boot(null,new URL(malicious).hash);assert.doesNotMatch(safeShared.element('app').innerHTML,/<script>/);assert.match(safeShared.element('app').innerHTML,/&lt;script&gt;/);
+assert.equal(boot('{invalid-json').run('state.cards.length'),6);
+assert.match(boot(null,'#card=not-valid').element('app').innerHTML,/Your circle, organized/);
+assert.equal(wallet.run("vcfEscape('A;B,C\\nD')"),'A\\;B\\,C\\nD');
+const folded=wallet.run("foldVcfLine('FN:'+'界'.repeat(60))");for(const line of folded.split('\r\n'))assert.ok(Buffer.byteLength(line)<=75);
+wallet.run("state.cards[0].note='Persisted private note';save()");assert.equal(boot(wallet.disk()).run('state.cards[0].note'),'Persisted private note');
+console.log('Passed: wallet initialization, search, category filters, favorites persistence, private-note persistence, share privacy, Unicode sharing, HTML escaping, corrupt-data recovery, invalid links, vCard escaping and UTF-8 line folding.');
