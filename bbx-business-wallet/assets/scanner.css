@@ -1,0 +1,63 @@
+.wallet-actions { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; }
+.scope-scan-link { text-decoration: underline; text-underline-offset: .2em; }
+.wallet-actions .button { padding-inline: 1.1rem; }
+.scanner { width: min(660px, calc(100% - 2rem)); }
+.scanner [hidden], .scan-gallery [hidden] { display: none !important; }
+.scanner .dialog-head { position: sticky; top: 0; background: white; z-index: 2; }
+.scan-intro { color: #534c61; line-height: 1.55; margin-bottom: 1.15rem; }
+.scan-sides, .scan-review-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.scan-side { min-width: 0; border: 1px solid #dcd7e8; border-radius: 12px; padding: .8rem; }
+.scan-side h3, .scan-gallery h3 { font-size: 1rem; letter-spacing: -.02em; margin: 0 0 .6rem; }
+.scan-photo-preview, .scan-review-images img, .scan-gallery img { width: 100%; background: #f1eef6; border-radius: 8px; object-fit: contain; }
+.scan-photo-preview { aspect-ratio: 1.65; display: grid; place-items: center; overflow: hidden; }
+.scan-photo-preview img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.scan-placeholder { width: 46%; aspect-ratio: 1.65; border: 2px solid #bdb1d0; border-radius: 7px; padding: 8%; display: grid; grid-template-columns: 24% 1fr; gap: 15%; align-content: center; }
+.scan-placeholder i { grid-row: span 2; background: #c8bfd6; border-radius: 50%; }
+.scan-placeholder b { display: block; height: 3px; background: #c1b6cf; }
+.scan-placeholder b:last-child { width: 67%; }
+.scan-side-actions, .scan-side-tools, .scan-gallery-controls { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; }
+.scan-side-actions { margin-top: .65rem; }
+.scan-side-actions .button, .scan-gallery-controls .button { flex: 1; padding: .55rem .6rem; font-size: .8125rem; }
+.scan-side-actions .button:hover, .scan-gallery-controls .button:hover { transform: none; }
+.scan-upload { position: relative; overflow: hidden; cursor: pointer; }
+.scan-upload:focus-within { outline: 3px solid #8770e7; outline-offset: 2px; }
+.scan-upload input { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; font-size: 0; }
+.scan-side-tools { justify-content: space-between; margin-top: .5rem; }
+.scan-link { border: 0; padding: .25rem 0; background: none; color: #584371; text-decoration: underline; text-underline-offset: .2em; font-size: .8125rem; }
+.scan-language { margin: 1.1rem 0 .7rem; font-size: .875rem; }
+.scan-language select { width: auto; min-width: 11rem; }
+.scan-help, .scan-status { font-size: .875rem; line-height: 1.55; color: #635a71; }
+.scan-status:not(:empty) { background: #f1edf7; padding: .7rem .85rem; border-radius: 7px; margin-top: 1rem; }
+.scanner .dialog-actions { gap: .6rem; }
+.scanner .dialog-actions .button { font-size: .875rem; }
+.camera-frame { background: #23212a; border-radius: 9px; overflow: hidden; }
+.camera-frame video { width: 100%; display: block; max-height: 55vh; min-height: 150px; object-fit: contain; }
+.scanner progress { width: 100%; height: .65rem; accent-color: #7358a8; }
+.scan-review-images { margin-bottom: 1rem; }
+.scan-review-images figure { margin: 0; }
+.scan-review-images img { height: 6.4rem; display: block; }
+.scan-review-images figcaption { font-size: .75rem; color: #61586d; margin-top: .25rem; }
+.scan-text { font-size: .875rem; margin: .25rem 0 .7rem; }
+.scan-text summary { cursor: pointer; color: #5a466f; }
+.scan-text strong { display: block; margin-top: .7rem; }
+.scan-text pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; color: #59515f; margin: .35rem 0; }
+.scan-gallery { padding: .9rem; border: 1px solid var(--line); border-radius: 10px; margin: 0 0 1.2rem; }
+.scan-gallery img { display: block; max-height: 310px; }
+.scan-gallery-controls { margin-top: .65rem; }
+.scan-gallery-controls [aria-pressed="true"] { background: #e8e0f5; border-color: #c2b1d9; }
+.scan-gallery .scan-link { margin-left: auto; }
+@media (max-width: 700px) {
+  .app-welcome { display: grid; align-items: start; gap: .9rem; }
+  .app-welcome p { max-width: none; }
+  .wallet-actions .button { min-height: 42px; font-size: .8125rem; }
+}
+@media (max-width: 455px) {
+  .scanner { width: calc(100% - 1rem); }
+  .scanner .dialog-body, .scanner .dialog-head { padding: 1rem; }
+  .scan-sides { gap: .45rem; }
+  .scan-side { padding: .5rem; }
+  .scan-side-actions { display: grid; }
+  .scan-side-actions .button { min-height: 38px; }
+  .scanner .dialog-actions .button { flex: 1; white-space: normal; min-height: 42px; }
+  .scan-review-images img { height: 5rem; }
+}
