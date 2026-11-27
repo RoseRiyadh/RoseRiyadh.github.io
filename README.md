@@ -1,5 +1,7 @@
 # BBX — Business Wallet
 
+[Live case study](https://roseriyadh.github.io/bbx-business-wallet/) · [Interactive wallet demo](https://roseriyadh.github.io/bbx-business-wallet/demo.html)
+
 A portfolio case study and interactive professional networking wallet. Backend development and system design credit: **Rose R. Salim**.
 
 Based on the [original BBX product brief](https://iroseriyadh.notion.site/Business-Wallet-BBX-97d2b4c5ace940d788d6b934a0235c73). The source brief credits Mohammed Falah Musad, Hassan Ali Hashim (Flutter developer), and Rose Riyadh Salim (backend developer). This web presentation is a portfolio reinterpretation. It does not claim sole ownership of the original team project.
@@ -19,6 +21,10 @@ npm run dev
 # http://localhost:3000
 npm test
 ```
+
+## Publish on GitHub Pages
+
+The `bbx-source` branch contains the standalone project. To publish an update, run `npm test`, then commit the contents of `dist/` to the [bbx-business-wallet directory on main](https://github.com/RoseRiyadh/RoseRiyadh.github.io/tree/main/bbx-business-wallet). GitHub Pages deploys that branch.
 
 ## Deploy on Vercel
 
@@ -40,4 +46,4 @@ Semantic HTML, responsive CSS, dependency-free JavaScript, localStorage, native 
 
 ## Validation
 
-`npm test` also runs isolated wallet behavior checks covering search, category filters, favorites and notes persistence, share payload privacy, Unicode names, HTML escaping, corrupt-data recovery, invalid share links, vCard escaping, and UTF-8 line folding. Browser visual QA and live deployment still require an accessible preview/publishing environment.
+`npm test` also runs isolated wallet behavior checks covering search, category filters, favorites and notes persistence, share payload privacy, Unicode names, HTML escaping, corrupt-data recovery, invalid share links, vCard escaping, and UTF-8 line folding.
