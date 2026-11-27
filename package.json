@@ -1,1 +1,15 @@
-{"name":"bbx-business-wallet","version":"1.0.0","private":true,"description":"BBX case study and interactive browser-local wallet demo","scripts":{"dev":"python3 -m http.server 3000 --directory dist","build":"node scripts/check.mjs","test":"node scripts/check.mjs && node scripts/test-wallet.mjs"},"engines":{"node":">=20"}}
+{
+  "name": "bbx-business-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BBX case study and interactive browser-local wallet demo",
+  "scripts": {
+    "dev": "python3 -m http.server 3000 --directory dist",
+    "build": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs && node scripts/test-wallet.mjs && node scripts/test-scanner.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module"
+}

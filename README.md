@@ -9,8 +9,16 @@ Based on the [original BBX product brief](https://iroseriyadh.notion.site/Busine
 ## Experience
 
 - `dist/index.html`: product story, contribution, conceptual architecture, demo scope and roadmap.
-- `dist/demo.html`: fictional contact wallet with search, category filters, favorites, private notes, card creation/editing/removal, theme previews, shareable cards and vCard downloads.
+- `dist/demo.html`: fictional contact wallet with search, category filters, favorites, private notes, front and back card scanning, card creation/editing/removal, theme previews, shareable cards and vCard downloads.
 - Mobile layout, keyboard-accessible controls and dialogs, and reduced-motion support.
+
+## Scan a printed card
+
+Open [the scanner](https://roseriyadh.github.io/bbx-business-wallet/demo.html#scan). Photograph or upload the front and optionally the back. Rotate or replace either photo, select the text language, then choose **Read card details**. Check the suggested fields and save the contact. **Try a sample card** uses the same image recognition as an uploaded photo.
+
+Opening a saved contact displays its front and back. **Update photos** lets you add or replace a side. Images stay in this browser’s IndexedDB and are excluded from shared links and downloaded contacts. Removing the contact or resetting the wallet removes the saved photos.
+
+Recognition uses Tesseract.js 7.0.0 in a browser worker. On first use, the browser downloads the engine and selected English or Arabic language data from jsDelivr. A manual review path remains available when the reader or camera is unavailable. Camera preview requires HTTPS or localhost and the visitor’s permission.
 
 ## Run locally
 
@@ -42,7 +50,7 @@ Local changes persist under `bbx-wallet-demo-v1` in browser localStorage. Use **
 
 ## Technology
 
-Semantic HTML, responsive CSS, dependency-free JavaScript, localStorage, native dialogs, Clipboard API, Blob downloads, UTF-8 share payloads, and vCard 3.0 output. `scripts/check.mjs` checks source completeness, local asset references, metadata, JavaScript syntax, and Vercel output configuration.
+Semantic HTML, responsive CSS, JavaScript, on-demand Tesseract.js, IndexedDB, localStorage, native dialogs, Clipboard API, Blob downloads, UTF-8 share payloads, and vCard 3.0 output. `scripts/check.mjs` checks source completeness, local asset references, metadata, JavaScript syntax, and Vercel output configuration.
 
 ## Validation
 

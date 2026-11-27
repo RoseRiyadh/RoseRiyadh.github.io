@@ -1,3 +1,103 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your circle — BBX Business Wallet</title><meta name="description" content="Explore a working Business Wallet demo with fictional contacts, private notes, favorites, and customizable virtual business cards."><meta name="theme-color" content="#191a26"><meta name="robots" content="noindex"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles.css"><script src="assets/app.js" defer></script></head>
-<body class="app-body"><a class="skip" href="#app-main">Skip to wallet</a><div id="app"></div><div id="toast" class="toast" role="status" aria-live="polite" hidden></div><dialog id="dialog" class="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-button" id="dialog-close" aria-label="Close dialog">×</button></div><div id="dialog-content" class="dialog-body"></div></dialog><noscript><p style="padding:40px">This interactive demo needs JavaScript. <a href="index.html">Read the case study</a>.</p></noscript></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your circle — BBX Business Wallet</title>
+  <meta name="description" content="Scan both sides of a business card, review the contact, and keep it in your BBX wallet.">
+  <meta name="theme-color" content="#191a26">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/scanner.css">
+  <script src="assets/app.js?v=card-scan-1" defer></script>
+</head>
+<body class="app-body">
+  <a class="skip" href="#app-main">Skip to wallet</a>
+  <div id="app"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-button" id="dialog-close" aria-label="Close dialog">×</button></div>
+    <div id="dialog-content" class="dialog-body"></div>
+  </dialog>
+
+  <template id="scanner-template">
+    <dialog id="bbx-scanner" class="dialog scanner" aria-labelledby="scan-heading">
+      <header class="dialog-head">
+        <h2 id="scan-heading">Scan a business card</h2>
+        <button type="button" class="icon-button" data-close aria-label="Close scanner">×</button>
+      </header>
+      <div class="dialog-body">
+        <section data-step="capture">
+          <p class="scan-intro">Add a clear photo of the front. Include the back if it has more details.</p>
+          <div class="scan-sides" data-sides></div>
+          <label class="field scan-language">Text language
+            <select data-language><option value="eng">English</option><option value="eng-ara">Arabic and English</option></select>
+          </label>
+          <p class="scan-help">Text recognition runs on your device. Photos stay in this browser.</p>
+          <button type="button" class="scan-link" data-sample>Try a sample card</button>
+          <div class="dialog-actions">
+            <button type="button" class="button button-ghost" data-manual>Enter details manually</button>
+            <button type="button" class="button button-dark" data-read>Read card details</button>
+          </div>
+        </section>
+        <section data-step="camera" hidden>
+          <p class="scan-intro">Keep all four corners in view and hold the card steady.</p>
+          <div class="camera-frame"><video data-video muted autoplay playsinline></video></div>
+          <div class="dialog-actions">
+            <button type="button" class="button button-ghost" data-cancel-camera>Back to photos</button>
+            <button type="button" class="button button-dark" disabled data-shutter>Take photo</button>
+          </div>
+        </section>
+        <section data-step="reading" hidden>
+          <p class="scan-intro">The first scan downloads the text reader. You can review the contact manually at any time.</p>
+          <progress data-progress aria-label="Text recognition progress" max="100"></progress>
+          <div class="dialog-actions"><button type="button" class="button button-ghost" data-skip>Review manually</button></div>
+        </section>
+        <section data-step="review" hidden>
+          <p class="scan-intro">Check the details against the photos and correct any mistakes before saving.</p>
+          <div class="scan-review-images" data-review-images></div>
+          <form data-form>
+            <div class="form-grid">
+              <label class="field">Name or business name <span aria-hidden="true">*</span><input name="name" dir="auto" maxlength="65" required></label>
+              <label class="field">Job title<input name="role" dir="auto" maxlength="70"></label>
+              <label class="field">Company<input name="company" dir="auto" maxlength="70"></label>
+              <label class="field">City or location<input name="city" dir="auto" maxlength="80"></label>
+              <label class="field">Email<input name="email" type="email" maxlength="120"></label>
+              <label class="field">Phone<input name="phone" type="tel" maxlength="40"></label>
+            </div>
+            <details class="scan-text" data-transcript hidden>
+              <summary>Text read from the photos</summary>
+              <div data-transcript-body></div>
+            </details>
+            <div class="dialog-actions">
+              <button type="button" class="button button-ghost" data-edit-photos>Back to photos</button>
+              <button type="submit" class="button button-dark" data-save>Save to wallet</button>
+            </div>
+          </form>
+        </section>
+        <p class="scan-status" data-status role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </dialog>
+  </template>
+  <template id="scan-side-template">
+    <section class="scan-side">
+      <h3 data-caption></h3>
+      <div class="scan-photo-preview">
+        <span class="scan-placeholder" aria-hidden="true"><i></i><b></b><b></b></span>
+        <img data-photo hidden alt="">
+      </div>
+      <div class="scan-side-actions">
+        <button type="button" class="button button-ghost" data-camera>Use camera</button>
+        <label class="button button-ghost scan-upload"><span>Upload photo</span><input data-upload type="file" accept="image/*,.heic,.heif"></label>
+        <input data-native type="file" accept="image/*" capture="environment" hidden>
+      </div>
+      <div class="scan-side-tools" data-tools hidden>
+        <button type="button" class="scan-link" data-rotate>Rotate</button>
+        <button type="button" class="scan-link" data-remove>Remove</button>
+      </div>
+    </section>
+  </template>
+  <noscript><p>This interactive demo needs JavaScript. <a href="index.html">Read the case study</a>.</p></noscript>
+</body>
+</html>

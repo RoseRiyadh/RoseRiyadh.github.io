@@ -10,6 +10,17 @@ function boot(stored=null,hash=''){
   return{ctx,element,run:script=>vm.runInContext(script,ctx),disk:()=>disk};
 }
 const wallet=boot();
+const scanned = boot();
+scanned.run("writeScannedContact('scan-1', {name:'Lina Sami',company:'Cedar Studio'}, false)");
+assert.equal(boot(scanned.disk()).run("getCard('scan-1').hasScan"),true);
+scanned.run("writeScannedContact('scan-1', {name:'Lina Sami',role:'Designer'}, true)");
+assert.equal(scanned.run("state.cards.filter(c => c.id === 'scan-1').length"),1);
+assert.equal(scanned.run("getCard('scan-1').company"),'Cedar Studio');
+const sharedScan = scanned.run("makeShareUrl(getCard('scan-1'))");
+const sharedFields = JSON.parse(Buffer.from(new URL(sharedScan).hash.slice(6),'base64url').toString('utf8'));
+assert.equal(sharedFields.name,'Lina Sami');
+for (const privateKey of ['hasScan','photos','front','back','note','ocrText']) assert.ok(!(privateKey in sharedFields));
+assert.throws(() => scanned.run("writeScannedContact('removed-elsewhere', {name:'Lina Sami'}, true)"), /removed/);
 assert.equal(wallet.run('state.cards.length'),6);
 assert.equal(wallet.run('state.mine.length'),1);
 assert.match(wallet.element('app').innerHTML,/Your circle, organized/);
